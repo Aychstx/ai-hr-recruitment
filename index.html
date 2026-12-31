@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI HR Recruitment Dashboard — by Ayesha Qaisar</title>
+<meta name="description" content="AI HR Recruitment Dashboard for jobs, candidates, hiring pipeline and interviews with WhatsApp follow-up, by Ayesha Qaisar, Professional Web Developer, Researcher and Mentor.">
+<style>
+:root{--navy:#172333;--cream:#F8EDE5;--peach:#E8CFC0;--dusty:#D9B8A5;--char:#1D2227;--mut:#6b5a4e;--accent:#b06a45;--ok:#1e7d4f;--warn:#9a6a14;--bad:#b03a3a;--line:#ecd9cc}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4ece5;color:var(--char)}
+a{color:var(--navy)}button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream);box-shadow:0 2px 14px rgba(23,35,51,.25)}
+.topin{max-width:1240px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--peach);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand b{display:block;font-size:18px;letter-spacing:.2px}.brand span{font-size:12px;color:var(--dusty)}
+.search{flex:1;max-width:460px;margin-left:auto}.search input{width:100%;padding:11px 15px;border:0;border-radius:999px;background:#24344a;color:#fff;font:inherit}.search input::placeholder{color:#c9b6a8}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--dusty));color:var(--navy);display:grid;place-items:center;font-weight:900;border:2px solid var(--cream)}
+.hero{background:linear-gradient(120deg,var(--navy) 55%,#31445e);color:var(--cream)}
+.heroin{max-width:1240px;margin:auto;padding:34px 18px 28px;display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.12;max-width:720px}.hero p{color:var(--peach);margin-top:10px;max-width:700px;line-height:1.6}
+.credit{font-size:14px;color:var(--dusty);margin-top:14px}.credit b{color:var(--cream)}
+.herocta{background:var(--peach);color:var(--navy);border:0;border-radius:999px;padding:13px 22px;font-weight:800}
+.wrap{max-width:1240px;margin:auto;padding:22px 18px 44px}
+.layout{display:grid;grid-template-columns:250px 1fr 300px;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(23,35,51,.06);margin-bottom:18px}
+.profile{text-align:center;overflow:hidden;padding-top:0}.cover{height:64px;background:linear-gradient(120deg,var(--peach),var(--dusty));margin:0 -18px}
+.pavatar{width:82px;height:82px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-size:28px;font-weight:900;margin:-41px auto 10px;border:4px solid #fff;position:relative}
+.profile h2{font-size:19px;color:var(--navy)}.profile p{font-size:13px;color:var(--mut);line-height:1.55;margin-top:6px}
+.navitem{display:flex;justify-content:space-between;padding:11px 4px;border-top:1px solid #f1e2d7;font-size:14px;font-weight:650;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(23,35,51,.05)}
+.stat b{display:block;font-size:28px;color:var(--navy)}.stat span{font-size:13px;color:var(--mut)}
+.card h2{color:var(--navy);font-size:20px}.sub{font-size:13px;color:var(--mut);line-height:1.55;margin:6px 0 12px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--navy)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--dusty);border-radius:10px;background:#fffdfb;font:inherit;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--navy);color:var(--cream);border:0;border-radius:999px;padding:11px 18px;font-weight:800;margin-top:14px}
+.btn:hover{background:#22344d}.ghost{background:var(--peach);color:var(--navy)}.small{padding:6px 11px;font-size:13px;margin-top:8px}
+.list{display:flex;flex-direction:column;gap:11px;margin-top:14px;max-height:430px;overflow:auto}
+.item{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fffaf6}
+.itemhead{display:flex;gap:11px;align-items:flex-start}.mini{width:44px;height:44px;border-radius:50%;background:var(--peach);color:var(--navy);display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.item b{color:var(--navy)}.meta{font-size:13px;color:var(--mut);line-height:1.55;margin-top:3px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:var(--peach);color:var(--navy)}
+.badge.ok{background:#d9efe2;color:var(--ok)}.badge.warn{background:#f7ead2;color:var(--warn)}.badge.bad{background:#f6dddd;color:var(--bad)}
+.score{margin-left:auto;text-align:center;background:var(--cream);border-radius:12px;padding:7px 10px}.score b{font-size:18px}.score span{display:block;font-size:11px;color:var(--mut)}
+a.wa{display:inline-block;margin-top:9px;background:var(--ok);color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:750}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-top:14px}
+.stage{background:#fffaf6;border:1px dashed var(--dusty);border-radius:13px;padding:11px;min-height:130px}
+.stage h3{font-size:13px;color:var(--navy);margin-bottom:9px}.stage .item{margin-bottom:9px;padding:10px}
+.progress{height:8px;background:#f0ded2;border-radius:99px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:var(--accent)}
+.empty{color:var(--mut);font-size:14px;padding:14px;border:1px dashed var(--dusty);border-radius:12px;background:#fffaf6}
+footer{background:var(--navy);color:var(--peach);padding:26px 18px;line-height:1.75;font-size:14px}footer .wrap{padding:0}footer a{color:var(--cream)}
+@media(max-width:1050px){.layout{grid-template-columns:220px 1fr}.rightcol{grid-column:1/-1}.pipeline{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.search{display:none}.brand span{display:none}}
+</style></head><body>
+<header class="topbar"><div class="topin"><div class="logo">AQ</div><div class="brand"><b>AI HR Recruitment</b><span>Hire smarter. Grow faster.</span></div>
+<div class="search"><input id="globalSearch" placeholder="Search jobs, candidates, skills..." aria-label="Search"></div><div class="avatar" title="Ayesha Qaisar">AQ</div></div></header>
+
+<section class="hero"><div class="heroin"><div><h1>Find the right people, without losing them in chats and spreadsheets.</h1>
+<p>One professional dashboard for companies, agencies and academies: publish jobs, shortlist candidates, move every applicant through a clear pipeline, schedule interviews and follow up on WhatsApp.</p>
+<p class="credit">Built by <b>Ayesha Qaisar</b> — Professional Web Developer, Researcher and Mentor</p></div>
+<button class="herocta" onclick="document.getElementById('candName').focus()">Add a Candidate</button></div></section>
+
+<main class="wrap">
+<section class="stats" id="stats"></section>
+<div class="layout">
+<aside>
+<div class="card profile"><div class="cover"></div><div class="pavatar">AQ</div><h2>Ayesha Qaisar</h2>
+<p>Professional Web Developer, Researcher and Mentor. Full-stack websites and business systems that win clients.</p>
+<div style="margin-top:14px;text-align:left">
+<div class="navitem"><span>Open Jobs</span><span id="navJobs">0</span></div>
+<div class="navitem"><span>Candidates</span><span id="navCands">0</span></div>
+<div class="navitem"><span>Interviews</span><span id="navInts">0</span></div>
+<div class="navitem"><span>Hired</span><span id="navHired">0</span></div></div></div>
+<div class="card"><h2>Hiring Insight</h2><p class="sub">Pipeline health updates live as candidates move.</p><div id="insight"></div></div>
+</aside>
+
+<section>
+<div class="card"><h2>Candidate Pipeline</h2><p class="sub">Move candidates stage by stage. Every move is saved automatically in this browser.</p><div class="pipeline" id="pipeline"></div></div>
+<div class="card"><h2>Candidates</h2><p class="sub">Search by name, role or skill. Match score helps you shortlist faster.</p>
+<select id="stageFilter"><option value="">All stages</option></select><div class="list" id="candidateList"></div></div>
+<div class="card"><h2>Open Jobs</h2><p class="sub">Roles your team is hiring for right now.</p><div class="list" id="jobList"></div></div>
+</section>
+
+<aside class="rightcol">
+<div class="card"><h2>Add Job</h2><p class="sub">Create a role in seconds.</p>
+<label>Job title</label><input id="jobTitle" placeholder="e.g. Frontend Developer">
+<div class="row"><div><label>Department</label><input id="jobDept" placeholder="Technology"></div>
+<div><label>Location</label><input id="jobLoc" placeholder="Remote / Lahore"></div></div>
+<div class="row"><div><label>Type</label><select id="jobType"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></div>
+<div><label>Salary (PKR)</label><input id="jobSalary" type="number" min="0" placeholder="150000"></div></div>
+<label>Key skills</label><input id="jobSkills" placeholder="React, JavaScript, UI">
+<button class="btn" onclick="addJob()">Publish Job</button></div>
+
+<div class="card"><h2>Add Candidate</h2><p class="sub">Add an applicant to the pipeline.</p>
+<label>Full name</label><input id="candName" placeholder="Candidate name">
+<div class="row"><div><label>Phone / WhatsApp</label><input id="candPhone" placeholder="0300 1234567"></div>
+<div><label>Experience (years)</label><input id="candExp" type="number" min="0" value="2"></div></div>
+<label>Applying for</label><select id="candJob"></select>
+<label>Skills</label><input id="candSkills" placeholder="Python, SQL, Communication">
+<label>Stage</label><select id="candStage"></select>
+<button class="btn" onclick="addCandidate()">Add Candidate</button></div>
+
+<div class="card"><h2>Schedule Interview</h2><p class="sub">Double-booking for the same candidate, date and time is blocked.</p>
+<label>Candidate</label><select id="intCand"></select>
+<div class="row"><div><label>Date</label><input id="intDate" type="date"></div>
+<div><label>Time</label><input id="intTime" type="time" value="11:00"></div></div>
+<label>Mode</label><select id="intMode"><option>Online</option><option>On-site</option><option>Phone</option></select>
+<label>Interviewer</label><input id="intBy" placeholder="Hiring manager">
+<button class="btn" onclick="addInterview()">Schedule Interview</button>
+<div class="list" id="interviewList"></div></div>
+</aside>
+</div></main>
+
+<footer><div class="wrap"><b>AI HR Recruitment Dashboard</b> by Ayesha Qaisar — Professional Web Developer, Researcher and Mentor.<br>
+Want this as a custom full-stack system for your company, with secure HR logins, CV uploads, email and WhatsApp automation, reports and a cloud database?
+Contact <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a> · <a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> · <a href="https://www.linkedin.com/in/aychstx/">LinkedIn</a><br>
+Copyright (c) 2026 Ayesha Qaisar. All Rights Reserved.</div></footer>
+
+<script>
+const STAGES=["Applied","Screening","Interview","Offer","Hired"];
+const KEY="ai-hr-recruitment-v1";
+const seed={jobs:[
+{id:1,title:"Full-Stack Web Developer",dept:"Technology",loc:"Remote",type:"Full-time",salary:220000,skills:"JavaScript, Node.js, PostgreSQL"},
+{id:2,title:"Social Media Executive",dept:"Marketing",loc:"Rawalpindi",type:"Full-time",salary:90000,skills:"Content, Instagram, LinkedIn"},
+{id:3,title:"Python Instructor",dept:"Education",loc:"Online",type:"Part-time",salary:80000,skills:"Python, Teaching, AI"}],
+candidates:[
+{id:1,name:"Ali Raza",phone:"03001234567",exp:3,jobId:1,skills:"JavaScript, Node.js, React",stage:"Interview"},
+{id:2,name:"Fatima Noor",phone:"03211234567",exp:2,jobId:2,skills:"Content, Instagram, Canva",stage:"Screening"},
+{id:3,name:"Usman Tariq",phone:"03331234567",exp:4,jobId:3,skills:"Python, AI, Teaching",stage:"Applied"},
+{id:4,name:"Hira Shahid",phone:"03451234567",exp:5,jobId:1,skills:"PostgreSQL, JavaScript, APIs",stage:"Offer"}],
+interviews:[{id:1,candId:1,date:new Date().toISOString().slice(0,10),time:"11:00",mode:"Online",by:"Ayesha Qaisar"}]};
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const jobById=id=>db.jobs.find(j=>j.id==id);
+const initials=n=>n.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+function matchScore(c){const j=jobById(c.jobId);if(!j)return 50;const need=j.skills.toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
+const have=c.skills.toLowerCase();const hit=need.filter(s=>have.includes(s)).length;
+return Math.min(98,Math.round(45+(need.length?hit/need.length*40:20)+Math.min(13,c.exp*3)))}
+function waLink(c){let p=c.phone.replace(/\D/g,"");if(p.startsWith("0"))p="92"+p.slice(1);
+const j=jobById(c.jobId);const msg=`Assalamualaikum ${c.name}, thank you for applying for ${j?j.title:"our role"}. We would like to discuss the next step of your application.`;
+return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`}
+function render(){
+const q=$("globalSearch").value.toLowerCase(),sf=$("stageFilter").value;
+const hired=db.candidates.filter(c=>c.stage==="Hired").length;
+$("stats").innerHTML=[[db.jobs.length,"Open jobs"],[db.candidates.length,"Total candidates"],[db.interviews.length,"Interviews scheduled"],[hired,"Candidates hired"]]
+.map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+$("navJobs").textContent=db.jobs.length;$("navCands").textContent=db.candidates.length;$("navInts").textContent=db.interviews.length;$("navHired").textContent=hired;
+const inProcess=db.candidates.filter(c=>!["Hired"].includes(c.stage)).length;
+const pct=db.candidates.length?Math.round(hired/db.candidates.length*100):0;
+$("insight").innerHTML=`<div class="meta"><b>${inProcess}</b> candidates are in process. Hire rate so far: <b>${pct}%</b>.</div><div class="progress"><i style="width:${pct}%"></i></div>`;
+$("pipeline").innerHTML=STAGES.map(st=>{const list=db.candidates.filter(c=>c.stage===st);
+return `<div class="stage"><h3>${st} (${list.length})</h3>${list.length?list.map(c=>`<div class="item"><b>${esc(c.name)}</b>
+<div class="meta">${esc(jobById(c.jobId)?.title||"General")} · ${matchScore(c)}% match</div>
+${st!=="Applied"?`<button class="btn ghost small" onclick="moveCand(${c.id},-1)">Back</button>`:""}
+${st!=="Hired"?`<button class="btn small" onclick="moveCand(${c.id},1)">Next</button>`:'<span class="badge ok">Hired</span>'}</div>`).join(""):'<div class="empty">No candidates</div>'}</div>`}).join("");
+const cands=db.candidates.filter(c=>(!sf||c.stage===sf)&&(!q||(c.name+" "+c.skills+" "+(jobById(c.jobId)?.title||"")).toLowerCase().includes(q)));
+$("candidateList").innerHTML=cands.length?cands.map(c=>`<div class="item"><div class="itemhead"><div class="mini">${esc(initials(c.name))}</div>
+<div><b>${esc(c.name)}</b> <span class="badge ${c.stage==="Hired"?"ok":c.stage==="Offer"?"warn":""}">${esc(c.stage)}</span>
+<div class="meta">${esc(jobById(c.jobId)?.title||"General")} · ${c.exp} years experience<br>Skills: ${esc(c.skills)}<br>Phone: ${esc(c.phone)}</div>
+<a class="wa" target="_blank" rel="noopener" href="${waLink(c)}">WhatsApp Candidate</a>
+<button class="btn ghost small" onclick="deleteCand(${c.id})">Delete</button></div>
+<div class="score"><b>${matchScore(c)}%</b><span>AI match</span></div></div></div>`).join(""):'<div class="empty">No candidates match your search.</div>';
+const jobs=db.jobs.filter(j=>!q||(j.title+" "+j.dept+" "+j.skills).toLowerCase().includes(q));
+$("jobList").innerHTML=jobs.length?jobs.map(j=>{const n=db.candidates.filter(c=>c.jobId==j.id).length;
+return `<div class="item"><b>${esc(j.title)}</b> <span class="badge">${esc(j.type)}</span>
+<div class="meta">${esc(j.dept)} · ${esc(j.loc)} · PKR ${Number(j.salary).toLocaleString()}/month<br>Skills: ${esc(j.skills)}<br>${n} candidate(s) in pipeline</div>
+<button class="btn ghost small" onclick="deleteJob(${j.id})">Close Job</button></div>`}).join(""):'<div class="empty">No jobs match your search.</div>';
+$("interviewList").innerHTML=db.interviews.length?db.interviews.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(i=>{
+const c=db.candidates.find(x=>x.id==i.candId);return `<div class="item"><b>${esc(c?c.name:"Candidate")}</b>
+<div class="meta">${esc(i.date)} at ${esc(i.time)} · ${esc(i.mode)}<br>Interviewer: ${esc(i.by||"HR Team")}</div>
+${c?`<a class="wa" target="_blank" rel="noopener" href="${waLink(c)}">WhatsApp Reminder</a>`:""}
+<button class="btn ghost small" onclick="deleteInterview(${i.id})">Cancel</button></div>`}).join(""):'<div class="empty">No interviews scheduled.</div>';
+const keepJob=$("candJob").value,keepCand=$("intCand").value;
+$("candJob").innerHTML=db.jobs.map(j=>`<option value="${j.id}">${esc(j.title)}</option>`).join("");
+$("intCand").innerHTML=db.candidates.map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(jobById(c.jobId)?.title||"")}</option>`).join("");
+if(keepJob)$("candJob").value=keepJob;if(keepCand)$("intCand").value=keepCand;
+save()}
+function addJob(){const title=$("jobTitle").value.trim();if(!title)return alert("Please enter a job title.");
+db.jobs.unshift({id:Date.now(),title,dept:$("jobDept").value.trim()||"General",loc:$("jobLoc").value.trim()||"Remote",
+type:$("jobType").value,salary:+$("jobSalary").value||0,skills:$("jobSkills").value.trim()||"Communication"});
+$("jobTitle").value=$("jobDept").value=$("jobLoc").value=$("jobSkills").value=$("jobSalary").value="";render()}
+function addCandidate(){const name=$("candName").value.trim();if(!name)return alert("Please enter candidate name.");
+db.candidates.unshift({id:Date.now(),name,phone:$("candPhone").value.trim(),exp:+$("candExp").value||0,
+jobId:+$("candJob").value,skills:$("candSkills").value.trim()||"Communication",stage:$("candStage").value});
+$("candName").value=$("candPhone").value=$("candSkills").value="";render()}
+function addInterview(){const candId=+$("intCand").value,date=$("intDate").value,time=$("intTime").value;
+if(!candId||!date||!time)return alert("Please choose candidate, date and time.");
+if(db.interviews.some(i=>i.candId===candId&&i.date===date&&i.time===time))return alert("This candidate already has an interview at that date and time.");
+db.interviews.push({id:Date.now(),candId,date,time,mode:$("intMode").value,by:$("intBy").value.trim()||"HR Team"});
+const c=db.candidates.find(x=>x.id===candId);if(c&&STAGES.indexOf(c.stage)<2)c.stage="Interview";render()}
+function moveCand(id,d){const c=db.candidates.find(x=>x.id===id);if(!c)return;
+c.stage=STAGES[Math.max(0,Math.min(STAGES.length-1,STAGES.indexOf(c.stage)+d))];render()}
+function deleteCand(id){db.candidates=db.candidates.filter(c=>c.id!==id);db.interviews=db.interviews.filter(i=>i.candId!==id);render()}
+function deleteJob(id){db.jobs=db.jobs.filter(j=>j.id!==id);render()}
+function deleteInterview(id){db.interviews=db.interviews.filter(i=>i.id!==id);render()}
+$("stageFilter").innerHTML='<option value="">All stages</option>'+STAGES.map(s=>`<option>${s}</option>`).join("");
+$("candStage").innerHTML=STAGES.map(s=>`<option>${s}</option>`).join("");
+$("intDate").value=new Date().toISOString().slice(0,10);
+$("globalSearch").addEventListener("input",render);$("stageFilter").addEventListener("change",render);
+render();
+</script></body></html>
